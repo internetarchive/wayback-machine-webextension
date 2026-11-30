@@ -8,9 +8,7 @@
 
 The main difficulty is signing in, as it will require a 6-digit code from Mark's authenticator app.
 
-This process may seem complicated but not anymore - just follow the directions for packaging the extension below.
-
-There isn't really any review done, and the submission will be approved immediately after ZIP is submitted. There's no method to set a release datetime like there is for Safari. Changing the metadata and screenshots is a separate step that may be done before or after submitting code, may be updated anytime and doesn't require updating the version or code.
+There may not be any review done upstream; the submission may be approved immediately after the ZIP is submitted. There's no method to set a release datetime like there is for Safari. Changing the metadata and screenshots is a separate step that may be done before or after submitting code. They may be updated anytime and don't require updating the version or code.
 
 
 ### Get Extension Signed
@@ -32,18 +30,18 @@ We can skip this step since we're only updating the version on the app store and
 
 - Create a .ZIP file of the `webextension` directory. It must not include the directory name, and should not contain any `.DS_Store` or other hidden files, nor any hidden `__MACOSX/` directories which the Finder compress tool usually includes.
 
-- If on a mac, run the following using Terminal, from within the `webextension` directory:
+- If on a Mac, run the following using Terminal, from within the `webextension` directory:
 
 ```
 zip -r webext.zip . -x ".*" -x "*/.*"
 ```
-- Then move ZIP file to another location on your computer outside of this repo.
+- Then move the ZIP file to another location on your computer outside of this repo.
 
-- Verify that ZIP file is formatted correctly by testing in Firefox. See [Temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+- Verify that the ZIP file is formatted correctly by testing in Firefox. See [Temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
 
-Don't go to `about:addons` to install ZIP file. Instead:
+Don't go to `about:addons` to install the ZIP file. Instead:
 
-- Enter `about:debugging` in the URL bar
+- Enter `about:debugging` in the Firefox URL bar
 - Click "This Firefox" button
 - Click "Load Temporary Add-on"
 - Select the packaged extension (.zip file)
@@ -55,15 +53,15 @@ We can skip this part.
 
 - [Source code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/)
 
-- Make sure that all libraries included are non-minimized. Since we removed the webpack build step and no longer generate `build.js`, we no longer need to provide any build steps to the reviewer. The ZIP'd `webextension` should be good enough and not require a separate Source Code submission.
+- Make sure that all libraries included are non-minimized. Since we removed the webpack build step and no longer generate `build.js`, we no longer need to provide any build steps to the reviewer. The ZIP file of the WebExtension should be good enough and not require a separate source code submission.
 
 
 ### Login to Account
 
 - Login here: https://addons.mozilla.org/developers/addon/submit/
 
-  - Currently uses Mark's email & pw.
-  - Ask Mark for 6-digit security code sent to an app.
+  - Currently uses Mark's email & password.
+  - Ask Mark for 6-digit security code sent to his authenticator app.
 
 
 ### Submit Extension
@@ -72,14 +70,14 @@ We can skip this part.
 
 - Select "Manage Status & Versions" along the left menu.
 
-- "Upload a New Version" then "Select a file..." and select ZIP file.
+- "Upload a New Version" then "Select a file..." and select the ZIP file.
 
-- The validation proccess will find the following issue: "Unsafe assignment to innerHTML". **This is OK**.
+- The validation process will find the following issue: "Unsafe assignment to innerHTML". **This is OK.**
 
 
 #### Answer Questions
 
-- Which application is this version compatible with? [x] Firefox, [ ] Firefox for Android.
+- Which application is this version compatible with? [x] Firefox, [ ] Firefox for Android
 
 - Do You Need to Submit Source Code? [x] NO
 
@@ -94,8 +92,9 @@ We can skip this part.
 Name: Wayback Machine
 
 Add-on URL:
-- https://addons.mozilla.org/en-US/firefox/addon/wayback-machine_new/ (current URL)
-- https://addons.mozilla.org/en-US/firefox/addon/wayback-machine (non-active URL)
+- https://addons.mozilla.org/firefox/addon/wayback-machine-official/ (current URL)
+- https://addons.mozilla.org/firefox/addon/wayback-machine_new/ (inactive URL 1)
+- https://addons.mozilla.org/firefox/addon/wayback-machine (inactive URL 2)
 
 - Note that the *current URL* is also listed in `about.html` and `scripts/utils.js`.
 
@@ -104,19 +103,19 @@ Summary:
   - Replace Markup with HTML: `*` with `<i>` and `**` with `<b>`
 
 Leave blank:
-- [ ] This add-on is experiemental
+- [ ] This add-on is experimental
 - [ ] This add-on requires payment...
 
 Firefox categories:
 - [x] Search Tools
 - [x] Feeds, News & Blogging
 
-Firefox for Android catagories:
+Firefox for Android categories:
 - [x] My add-on doesn't fit into any of the categories
 
 Support email: info@archive.org
 
-Support website: https://archive.org/about/contact.php
+Support website: https://archive.org/about/contact
 
 Homepage: https://archive.org
 
