@@ -456,7 +456,7 @@ function isNotExcludedUrl(url) {
 }
 
 function remove_port(url) {
-  if (url.substr(-4) === ':80/') {
+  if (url.endsWith(':80/')) {
     url = url.substring(0, url.length - 4)
   }
   return url

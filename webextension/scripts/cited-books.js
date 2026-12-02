@@ -70,7 +70,7 @@ function addBook(metadata) {
   )
   let details = $('<div>').attr({ 'class': 'bottom-details' }).append(
     metadata.image ? $('<img>').attr({ 'class': 'cover-img', 'src': metadata.image }) : $('<p>').attr({ 'class': 'cover-img' }).text('No cover available'),
-    $('<button>').attr({ 'class': metadata.button_class }).text(metadata.button_text).click(() => {
+    $('<button>').attr({ 'class': metadata.button_class }).text(metadata.button_text).on('click', () => {
       openByWindowSetting(metadata.link)
     })
   )
