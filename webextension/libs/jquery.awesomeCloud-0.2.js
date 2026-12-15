@@ -408,7 +408,7 @@ Extra Thanks:
 			this.bctx.fillStyle = this.settings.color.background.rgba;
 			this.bctx.fillRect(0, 0, 1, 1);
 			this.bgPixel = this.bctx.getImageData(0, 0, 1, 1).data;
-			if (typeof this.settings.options.color !== "function" && this.settings.options.color.substr(0, 6) !== "random" && this.settings.options.color.substr(0, 8) !== "gradient") {
+			if (typeof this.settings.options.color !== "function" && this.settings.options.color.slice(0, 6) !== "random" && this.settings.options.color.slice(0, 8) !== "gradient") {
 				this.bctx.fillStyle = this.colorToRGBA(this.settings.options.color).rgba;
 				this.bctx.fillRect(0, 0, 1, 1);
 				wdPixel = this.bctx.getImageData(0, 0, 1, 1).data;

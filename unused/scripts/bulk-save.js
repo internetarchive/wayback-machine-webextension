@@ -25,13 +25,13 @@ let saveOptions = {}
 function startSaving() {
   isSaving = true
   $('#list-container').off('click')
-  $('#bulk-save-btn').off('click').click(clearFocus)
+  $('#bulk-save-btn').off('click').on('click', clearFocus)
   $('#not-logged-in').hide()
   $('#add-container').hide()
   $('#save-options-container').hide()
   $('#bulk-save-label').text('Archiving URLs...')
   $('#pause-btn').show()
-  $('#pause-btn').click(pauseSaving)
+  $('#pause-btn').on('click', pauseSaving)
   $('#save-progress-bar').show()
   $('#list-toolbar').show()
   $('#main-info').text('Archiving to the Wayback Machine...')
@@ -45,7 +45,7 @@ function stopSaving() {
   $('#save-progress-bar').hide()
   $('#pause-btn').hide()
   $('#bulk-save-label').text('Done')
-  $('#bulk-save-btn').click(closeWindow)
+  $('#bulk-save-btn').on('click', closeWindow)
   $('#list-container').off('click')
   $('#main-info').text('Done - Click on a link to view on the Wayback Machine.')
 }
@@ -56,8 +56,8 @@ function pauseSaving() {
   $('#save-progress-bar').hide()
   $('#pause-btn').hide()
   $('#bulk-save-label').text('Continue Bulk Save')
-  $('#bulk-save-btn').click(doContinue)
-  $('#list-container').click(doRemoveURL)
+  $('#bulk-save-btn').on('click', doContinue)
+  $('#list-container').on('click', doRemoveURL)
   $('#main-info').text('Archiving Paused. You may add or remove URLs.')
 }
 
@@ -69,8 +69,8 @@ function resetUI() {
   $('#add-container').show()
   $('#save-options-container').show()
   $('#bulk-save-label').text('Start Bulk Save')
-  $('#bulk-save-btn').click(doBulkSaveAll)
-  $('#list-container').click(doRemoveURL)
+  $('#bulk-save-btn').on('click', doBulkSaveAll)
+  $('#list-container').on('click', doRemoveURL)
 }
 
 // Removes focus outline on mouse click, while keeping during keyboard use.
@@ -324,7 +324,7 @@ function updateRow($row, symbol, bgcolor, url, wbUrl) {
     // all this needed to open in a new window in Safari.
     let $span = $row.children('.url-item').first()
     let $ahref = $(`<a href="${wbUrl}">${url}</a>`)
-    $ahref.click(function(e) {
+    $ahref.on('click', function(e) {
       e.preventDefault()
       window.open(this.href, '_blank')
     })
@@ -348,7 +348,7 @@ function updateLimitCount() {
     // bulk save is unavailable
     $('#error-msg').text('Bulk Save is currently Unavailable!')
     $('#bulk-save-label').text('Close')
-    $('#bulk-save-btn').click(closeWindow)
+    $('#bulk-save-btn').on('click', closeWindow)
     $('#add-container').find('*').attr('disabled', true)
     $('#save-options-container').find('*').attr('disabled', true)
   } else if (bulkSaveLimit < 0) {
@@ -476,19 +476,19 @@ function doCopyUnsaved() {
 // onload
 $(function() {
   if (chrome.bookmarks) {
-    $('#import-bookmarks-btn').click(doImportBookmarks)
+    $('#import-bookmarks-btn').on('click', doImportBookmarks)
     $('#main-info').text('Enter a list of URLs below or import from your bookmarks.')
   } else {
     // Safari doesn't support reading bookmarks
     $('#import-bookmarks-btn').hide()
     $('#main-info').text('Enter a list of URLs below.')
   }
-  $('.btn').click(clearFocus)
-  $('#add-url-btn').click(doAddURLs)
-  $('#clear-all-btn').click(doClearAll)
-  $('#copy-all-btn').click(doCopyAll)
-  $('#copy-saved-btn').click(doCopySaved)
-  $('#copy-unsaved-btn').click(doCopyUnsaved)
+  $('.btn').on('click', clearFocus)
+  $('#add-url-btn').on('click', doAddURLs)
+  $('#clear-all-btn').on('click', doClearAll)
+  $('#copy-all-btn').on('click', doCopyAll)
+  $('#copy-saved-btn').on('click', doCopySaved)
+  $('#copy-unsaved-btn').on('click', doCopyUnsaved)
   resetUI()
   initMessageListener()
   updateLimitCount()

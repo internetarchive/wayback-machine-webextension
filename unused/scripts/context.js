@@ -72,7 +72,7 @@ function singlePageView() {
           // Show selected features in menu
           $(featureTabId).show()
           contexts_dic[feature]()
-          $(featureTabId).click((event) => {
+          $(featureTabId).on('click', (event) => {
             // When clicked on a context tab, open that tab and set that tab as selectedFeature
             openContextFeature(event, featureId)
             let selectedFeature = featureTabId
@@ -89,15 +89,15 @@ function singlePageView() {
           if (openedFeature) {
             // Open the first tab if last selected tab is hidden now
             if (openedFeature !== featureTabId) {
-              $(clickFeature).click()
+              $(clickFeature).trigger('click')
             } else {
               // Open the previously selected tab
               clickFeature = openedFeature
-              $(clickFeature).click()
+              $(clickFeature).trigger('click')
             }
           } else {
             // Open first tab if user is accesing Contexts Page for the first time
-            $(clickFeature).click()
+            $(clickFeature).trigger('click')
           }
         }
       }

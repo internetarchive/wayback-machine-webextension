@@ -50,7 +50,7 @@ function makeEntry (data) {
   let bottom_details = $('<div>').addClass('bottom-details')
   if (data.url !== '#') {
     bottom_details.append(
-      $('<button>').attr({ 'class': 'btn btn-auto btn-blue' }).text('Read Paper').click(() => {
+      $('<button>').attr({ 'class': 'btn btn-auto btn-blue' }).text('Read Paper').on('click', () => {
         openByWindowSetting(data.url)
       }),
       $('<div>').addClass('small text-muted').text('source: ' + data.source)
