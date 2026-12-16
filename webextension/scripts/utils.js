@@ -88,7 +88,7 @@ const hostURLs = {
 const feedbackURLs = {
   chrome: 'https://chromewebstore.google.com/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak/reviews',
   chromium: 'https://chromewebstore.google.com/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak/reviews',
-  firefox: 'https://addons.mozilla.org/en-US/firefox/addon/wayback-machine_new/',
+  firefox: 'https://addons.mozilla.org/firefox/addon/wayback-machine-official/',
   safari: 'https://apps.apple.com/us/app/wayback-machine/id1472432422',
   brave: 'https://chromewebstore.google.com/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak/reviews',
   edge: 'https://microsoftedge.microsoft.com/addons/detail/wayback-machine/kjmickeoogghaimmomagaghnogelpcpn',
