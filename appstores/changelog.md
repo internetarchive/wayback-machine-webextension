@@ -2,6 +2,17 @@
 
 *All Browsers*
 
+### 3.4.9 ###
+
+What's New in v3.4.9
+
+Security fix: annotations from Hypothes.is are now shown safely as plain text.
+
+Fixed a bug that stopped the 404 popup banner from appearing.
+
+Updated the Firefox Add-On links.
+
+
 ### 3.4.2 ###
 
 What's New in v3.4.2
