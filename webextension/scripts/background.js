@@ -108,8 +108,11 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
             notifyMsg('Saving ' + pageUrl)
             chrome.storage.local.get(['resource_list_setting'], (settings) => {
               if (settings?.resource_list_setting) {
-                const resource_list_url = chrome.runtime.getURL('resource-list.html') + '?url=' + pageUrl + '&job_id=' + jobId + '#not_refreshed'
-                openByWindowSetting(resource_list_url, 'windows')
+                const resource_list_url = new URL(chrome.runtime.getURL('resource-list.html'))
+                resource_list_url.searchParams.set('url', pageUrl)
+                resource_list_url.searchParams.set('job_id', jobId)
+                resource_list_url.hash = 'not_refreshed'
+                openByWindowSetting(resource_list_url.href, 'windows')
               }
             })
           }
